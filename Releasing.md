@@ -25,8 +25,8 @@
 
     $ emacs pyficache/version.py
     $ source pyficache/version.py
-    $ echo $VERSION
-    $ git commit -m"Get ready for release $VERSION" .
+    $ echo $__version__
+    $ git commit -m"Get ready for release $__version__" .
 
 
 # Update ChangeLog:
@@ -52,7 +52,7 @@
 
 # Update NEWS from master branch. Then..
 
-    $ git commit -m"Get ready for release $VERSION" .
+    $ git commit -m"Get ready for release $__version__" .
     $ git push origin HEAD
 
 # Check against all versions
@@ -66,10 +66,10 @@
 
     $ . ./admin-tools/make-dist-older.sh
 	$ pyenv local 3.8.5
-	$ twine check dist/pyficache-$VERSION*
-    $ git tag release-python-2.4-$VERSION
+	$ twine check dist/pyficache-$__version__*
+    $ git tag release-python-2.4-$__version__
     $ . ./admin-tools/make-dist-newer.sh
-	$ twine check dist/pyficache-$VERSION*
+	$ twine check dist/pyficache-$__version__*
 
 # Release on Github
 
@@ -84,13 +84,13 @@ Todo: turn this into a script in `admin-tools`
 	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest
 	$ pushd /tmp/gittest
 	$ pyenv local 3.8.3
-	$ pip install -e git://github.com/rocky/python-filecache.git@$VERSION#egg=pyficache
+	$ pip install -e git://github.com/rocky/python-filecache.git@$__version__#egg=pyficache
 	$ pip uninstall pyficache
 	$ popd
 
 # Get on PyPI
 
-	$ twine upload --verbose dist/pyficache-${VERSION}*
+	$ twine upload --verbose dist/pyficache-${__version__}*
 
 Check on https://pypi.org/project/pyficache/
 
@@ -101,4 +101,4 @@ Check on https://pypi.org/project/pyficache/
 
 # Move dist files to uploaded
 
-	$ mv -v dist/pyficache-${VERSION}* dist/uploaded
+	$ mv -v dist/pyficache-${__version__}* dist/uploaded
