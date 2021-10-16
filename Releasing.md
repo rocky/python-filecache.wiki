@@ -43,7 +43,7 @@
 
 # Make sure pyenv is running and check newer versions
 
-    $ pyenv local && source admin-tools/check-newer-versions.sh
+    $ pyenv local && source admin-tools/check-newest-versions.sh
 
 # Switch to python-2.4, sync that up and build that first since it creates a tarball which we don't want.
 
@@ -58,7 +58,9 @@
 # Check against all versions
 
     $ bash && echo $SHLVL # Go into a subshell to protect exit
-    $ source admin-tools/check-older-versions.sh
+    $ ./check-older.2-versions.sh 
+    $ ./check-3.1-3.2-versions.sh 
+    $ ./check-3.3-3.5-versions.sh 
     $ source admin-tools/check-newer-versions.sh
 	$ echo $SHLVL ; exit
 
