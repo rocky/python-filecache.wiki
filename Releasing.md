@@ -6,13 +6,14 @@
 - [Update ChangeLog:](#update-changelog)
 - [Update NEWS from ChangeLog. Then:](#update-news-from-changelog-then)
 - [Make sure pyenv is running and check newer versions](#make-sure-pyenv-is-running-and-check-newer-versions)
-- [Switch to python-2.4, sync that up and build that first since it creates a tarball which we don't want.](#switch-to-python-24-sync-that-up-and-build-that-first-since-it-creates-a-tarball-which-we-dont-want)
-- [Update NEWS from master branch. Then..](#update-news-from-master-branch-then)
-- [Check against all versions](#check-against-all-versions)
-- [Make packages and tag](#make-packages-and-tag)
+- [Python 3.6 to 3.10](#python-36-to-310)
+- [Python 3.3 to 3.5](#python-33-to-35)
+- [Python 3.1 to 3.2](#python-31-to-32)
+- [Python 2.4-2.7](#python-24-27)
+- [Make packages, check, and tag](#make-packages-check-and-tag)
 - [Release on Github](#release-on-github)
-- [Get on PyPy](#get-on-pypy)
-- [Push tags:](#push-tags)
+- [Get on PyPI](#get-on-pypi)
+- [Push and Pull tags:](#push-and-pull-tags)
 - [Move dist files to uploaded](#move-dist-files-to-uploaded)
 
 <!-- markdown-toc end -->
@@ -43,35 +44,50 @@
 
 # Make sure pyenv is running and check newer versions
 
-    $ pyenv local && source admin-tools/check-newest-versions.sh
+    $ pyenv local && admin-tools/check-newest-versions.sh
 
-# Switch to python-2.4, sync that up and build that first since it creates a tarball which we don't want.
+# Python 3.6 to 3.10
 
-    $ source admin-tools/setup-python-2.4.sh
-    $ git merge master
-
-# Update NEWS from master branch. Then..
-
-    $ git commit -m"Get ready for release $__version__" .
+    $ ./admin-tools/merge-for-3.6.sh
+    $ git commit && git commit .
+    $ make check-full
+    $ ./admin-tools/check-3.6-3.10-versions.sh
     $ git push origin HEAD
 
-# Check against all versions
+# Python 3.3 to 3.5
 
-    $ bash && echo $SHLVL # Go into a subshell to protect exit
-    $ ./check-older.2-versions.sh 
-    $ ./check-3.1-3.2-versions.sh 
-    $ ./check-3.3-3.5-versions.sh 
-    $ source admin-tools/check-newer-versions.sh
-	$ echo $SHLVL ; exit
+    $ ./admin-tools/merge-for-3.3.sh
+    $ make check-full
+    $ ./admin-tools/check-3.3-3.5-versions.sh
+    $ git push origin HEAD
+
+# Python 3.1 to 3.2
+
+    $ ./admin-tools/merge-for-3.1.sh
+    $ make check-full
+    $ admin-tools/check-3.1-3.2-versions.sh
+    $ git push origin HEAD
+
+# Python 2.4-2.7
+
+    $ ./admin-tools/merge-for-2.4.sh
+    $ make check-full
+    $ . ./admin-tools/check-2.4-2.7-versions.sh
+    $ git push origin HEAD
 
 # Make packages, check, and tag
 
-    $ . ./admin-tools/make-dist-older.sh
-	$ pyenv local 3.8.8
-	$ twine check dist/pyficache-$__version__*
+    $ admin-tools/make-dist-2.4-2.7.sh
+    $ pyenv local 3.9
+    $ twine check dist/pyficache-$__version__*
     $ git tag release-python-2.4-$__version__
-    $ . ./admin-tools/make-dist-newer.sh
-	$ twine check dist/pyficache-$__version__*
+    $ . ./admin-tools/make-dist-3.1-3.2.sh
+    $ git tag release-python-3.1-$__version__
+    $ . ./admin-tools/make-dist-3.3-3.5.sh
+    $ git tag release-python-3.3-$__version__
+    $ . ./admin-tools/make-dist-3.6-3.10.sh
+    $ . ./admin-tools/make-dist-newest.sh
+    $ twine check dist/pyficache-$__version__*
 
 # Release on Github
 
