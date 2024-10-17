@@ -44,7 +44,7 @@
 
 # Make sure pyenv is running and check newer versions
 
-    $ pyenv local && admin-tools/check-newest-versions.sh
+    $ admin-tools/check-newest-versions.sh
 
 # Python 3.6 to 3.10
 
@@ -61,11 +61,11 @@
     $ ./admin-tools/check-3.3-3.5-versions.sh
     $ git push origin HEAD
 
-# Python 3.1 to 3.2
+# Python 3.0 to 3.2
 
-    $ ./admin-tools/merge-for-3.1.sh
+    $ ./admin-tools/merge-for-3.0.sh
     $ make check-full
-    $ admin-tools/check-3.1-3.2-versions.sh
+    $ admin-tools/check-3.0-3.2-versions.sh
     $ git push origin HEAD
 
 # Python 2.4-2.7
@@ -78,15 +78,16 @@
 # Make packages, check, and tag
 
     $ admin-tools/make-dist-2.4-2.7.sh
-    $ pyenv local 3.9
+    $ pyenv local 3.11
     $ twine check dist/pyficache-$__version__*
     $ git tag release-python-2.4-$__version__
-    $ . ./admin-tools/make-dist-3.1-3.2.sh
-    $ git tag release-python-3.1-$__version__
-    $ . ./admin-tools/make-dist-3.3-3.5.sh
+    $ ./admin-tools/make-dist-3.0-3.2.sh
+    $ git tag release-python-3.0-$__version__
+    $ ./admin-tools/make-dist-3.3-3.5.sh
     $ git tag release-python-3.3-$__version__
-    $ . ./admin-tools/make-dist-3.6-3.10.sh
-    $ . ./admin-tools/make-dist-newest.sh
+    $ ./admin-tools/make-dist-3.6-3.10.sh
+    $ git tag release-python-3.6-$__version__
+    $ ./admin-tools/make-dist-newest.sh
     $ twine check dist/pyficache-$__version__*
 
 # Release on Github
@@ -102,7 +103,7 @@ Todo: turn this into a script in `admin-tools`
 	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest
 	$ pushd /tmp/gittest
 	$ pyenv local 3.8.8
-	$ pip install -e git://github.com/rocky/python-filecache.git@$__version__#egg=pyficache
+	$ pip install -e git+https://github.com/rocky/python-filecache.git@$__version__#egg=pyficache
 	$ pip uninstall pyficache
 	$ popd
 
