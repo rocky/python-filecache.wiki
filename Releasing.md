@@ -20,19 +20,55 @@
 
 # Get latest sources:
 
-    git pull
+```shell
+$ git pull
+```
 
-# Change version in version.py
-
-    $ emacs pyficache/version.py
-    $ source pyficache/version.py
-    $ echo $__version__
-    $ git commit -m"Get ready for release $__version__" .
+If we are tracking an API change, check `.github/workflows` to see if we can use PyPI packages instead of GitHub repositories.
 
 
-# Update ChangeLog:
+# Change version in pyficache/version.py
 
+Update `__version__` in `mathics_scanner/version.py`.
+
+```shell
+$ source pyficache/version.py # to set in POSIX shell
+$ echo $__version__
+```
+
+# Make release branch:
+
+```shell
+$ git commit -m"Get ready for release $__version__" .
+```
+
+
+# Update Changes
+
+```shell
+$ make ChangeLog
+$ head -n 2200 ChangeLog | codespell -
+```
+
+If ChangeLog has spelling typos, make the corrections and:
+
+    $ mv -v ChangeLog ChangeLog-spell-corrected
+    $ cp -vp ChangeLog.orig ChangeLog
+    $ diff -u ChangeLog ChangeLog-spell-corrected > ChangeLog-spell-corrected.diff
+
+If the diff looks like it captures the corrections::
+
+    $ diff -u ChangeLog ChangeLog.spell-corrected > ChangeLog-spell-corrected.diff
     $ make ChangeLog
+    $ diff -u ChangeLog ChangeLog-spell-corrected
+
+If the diff looks like it captures the corrections:
+
+    $ diff -u ChangeLog ChangeLog-spell-corrected > ChangeLog-spell-corrected.diff
+	$ make ChangeLog
+
+And see that everything patches fine.
+
 
 #  Update NEWS from ChangeLog. Then:
 
@@ -81,9 +117,9 @@
     $ pyenv local 3.11
     $ twine check dist/pyficache-$__version__*
     $ git tag release-python-2.4-$__version__
-    $ ./admin-tools/make-dist-3.0-3.2.sh
+    $ ./admin-tools/make-dist-3.0-to-3.2.sh
     $ git tag release-python-3.0-$__version__
-    $ ./admin-tools/make-dist-3.3-3.5.sh
+    $ ./admin-tools/make-dist-3.3-to-3.5.sh
     $ git tag release-python-3.3-$__version__
     $ ./admin-tools/make-dist-3.6-3.10.sh
     $ git tag release-python-3.6-$__version__
